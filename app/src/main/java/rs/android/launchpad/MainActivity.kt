@@ -36,17 +36,23 @@ import rs.android.launchpad.util.constants.AppConstants
 import rs.android.launchpad.util.helper.WebIntentHelper
 import rs.android.launchpad.util.vendor.RatingUtils
 import rs.android.launchpad.ui.screen.PaywallScreen
+import rs.android.launchpad.ui.screen.PermissionScreen
 import rs.android.launchpad.ui.vm.MainViewModel
+import rs.android.launchpad.ui.vm.PermissionViewModel
 import rs.android.launchpad.ui.vm.SettingsViewModel
 import kotlin.getValue
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val mainViewModel: MainViewModel by viewModels()
+    private val permissionViewModel: PermissionViewModel by viewModels()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        permissionViewModel.refreshPermissionState(this)
+
         setContent {
             val isDarkTheme =
                 mainViewModel.isDarkTheme.collectAsState().value ?: isSystemInDarkTheme()
@@ -62,7 +68,12 @@ class MainActivity : ComponentActivity() {
                 }
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     val navController = rememberNavController()
-                    val startDestination = AppRoutes.SETTINGS_SCREEN
+                    val startDestination =
+                        if (permissionViewModel.hasRequiredPermission.collectAsState().value) {
+                            AppRoutes.HOME_SCREEN
+                        } else {
+                            AppRoutes.PERMISSION_SCREEN
+                        }
                     NavHost(
                         navController = navController,
                         startDestination = startDestination,
@@ -153,6 +164,23 @@ class MainActivity : ComponentActivity() {
                                 systemAppsSize = paywallViewModel.systemAppsSize.collectAsState().value,
                             )
                         }
+
+
+                        composable(route = AppRoutes.PERMISSION_SCREEN) {
+                            PermissionScreen(
+                                onGrantPermissionTapped = permissionViewModel::onGrantPermissionTapped
+                            )
+
+                            LaunchedEffect(permissionViewModel.hasRequiredPermission.collectAsState().value) {
+                                if (permissionViewModel.hasRequiredPermission.value) {
+                                    safeNavigateTo(
+                                        navController,
+                                        AppRoutes.HOME_SCREEN
+                                    )
+                                }
+                            }
+                        }
+
                     }
                 }
             }
