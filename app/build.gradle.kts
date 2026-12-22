@@ -115,10 +115,11 @@ dependencies {
 
     // In app ratings
     implementation(libs.review)
-//    dependencies {
-//        implementation("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
-//    }
+
     ksp(libs.kotlin.metadata.jvm)
+
+    // Icons
+    implementation(libs.androidx.compose.material.icons.extended)
 
 
 }

@@ -20,13 +20,15 @@ import rs.android.launchpad.models.ClickAction
 import rs.android.launchpad.models.RemoteFeature
 import rs.android.launchpad.ui.routes.AppRoutes
 import rs.android.launchpad.ui.screen.HomeScreen
-import rs.android.launchpad.ui.screen.PaywallScreen
 import rs.android.launchpad.ui.screen.SettingsScreen
 import rs.android.launchpad.ui.theme.MVPTheme
 import rs.android.launchpad.ui.vm.HomeViewModel
 import rs.android.launchpad.ui.vm.PaywallViewModel
 import rs.android.launchpad.ui.vm.SettingsViewModel
+import rs.android.launchpad.util.constants.AppConstants
+import rs.android.launchpad.util.helper.WebIntentHelper
 import rs.android.launchpad.util.vendor.RatingUtils
+import rs.android.launchpad.ui.screen.PaywallScreen
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -37,7 +39,7 @@ class MainActivity : ComponentActivity() {
             MVPTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     val navController = rememberNavController()
-                    val startDestination = AppRoutes.HOME_SCREEN
+                    val startDestination = AppRoutes.PAYWALL_SCREEN
                     NavHost(
                         navController = navController,
                         startDestination = startDestination,
@@ -80,33 +82,53 @@ class MainActivity : ComponentActivity() {
                                         fallbackToPlayStore = true
                                     )
                                 })
+                        }
 
-                            composable(route = AppRoutes.SETTINGS_SCREEN) {
-                                val settingsViewModel: SettingsViewModel = hiltViewModel()
-                                SettingsScreen(
-                                    message = settingsViewModel.message.collectAsState().value,
-                                    onTappedMessage = {
-                                        popBacksStackSafely(navController)
-                                    })
-                            }
+                        composable(route = AppRoutes.SETTINGS_SCREEN) {
+                            val settingsViewModel: SettingsViewModel = hiltViewModel()
+                            SettingsScreen(
+                                message = settingsViewModel.message.collectAsState().value,
+                                onTappedMessage = {
+                                    popBacksStackSafely(navController)
+                                })
+                        }
 
-                            composable(route = AppRoutes.PAYWALL_SCREEN) {
-                                val paywallViewModel: PaywallViewModel = hiltViewModel()
-                                PaywallScreen(
-                                    isUserPro = paywallViewModel.isUserPro.collectAsState().value,
-                                    message = paywallViewModel.message.collectAsState().value,
-                                    onPurchaseTapped = { paywallViewModel.onPurchaseTapped(this@MainActivity) },
-                                    onTappedMessage = {
-                                        popBacksStackSafely(navController)
-                                    }
-                                )
-                            }
+                        composable(route = AppRoutes.PAYWALL_SCREEN) {
+                            val paywallViewModel: PaywallViewModel = hiltViewModel()
+                            PaywallScreen (
+                                products = paywallViewModel.products.collectAsState().value,
+                                isEarlyBirdPricing = paywallViewModel.isEarlyBirdPricing.collectAsState().value,
+                                onToggleEarlyBirdPricing = paywallViewModel::onToggleEarlyBirdPricing,
+                                onContinueButtonTapped = {
+                                    paywallViewModel.onPurchaseButtonTapped(
+                                        this@MainActivity,
+                                        it
+                                    )
+                                },
+                                onNavigateBackRequested = {
+                                    popBacksStackSafely(navController)
+                                },
+                                onRestorePurchaseTapped = paywallViewModel::onRestorePurchaseTapped,
+                                onPrivacyAndTermsTapped = {
+                                    openPrivacyPolicyPage()
+                                },
+                                onRefreshPurchaseOptionsTapped = paywallViewModel::onRefreshPurchaseOptionsTapped,
+                                systemAppsSize = paywallViewModel.systemAppsSize.collectAsState().value,
+                            )
                         }
                     }
                 }
             }
         }
     }
+
+    private fun openPrivacyPolicyPage() {
+        WebIntentHelper.openWebPage(
+            this,
+            AppConstants.PRIVACY_POLICY_URL
+        )
+    }
+
 
 
     /**
