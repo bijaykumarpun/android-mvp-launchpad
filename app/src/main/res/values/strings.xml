@@ -41,4 +41,11 @@
     <string name="headline_more_apps">More Apps</string>
     <string name="more_apps_body">Explore other similar apps</string>
 
+    <!--Permission Screen-->
+    <string name="title_allow_required_permission">Allow Required Permission</string>
+    <string name="grant_usage_access_permission">Please grant required permission to let the app function properly.</string>
+    <string name="msg_body_file_salety_and_app_data">Your files &amp; app data are safe with you</string>
+    <string name="button_title_grant_permission">Grant Permission</string>
+
+
 </resources>
