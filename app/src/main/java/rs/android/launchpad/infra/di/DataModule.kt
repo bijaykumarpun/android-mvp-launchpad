@@ -8,9 +8,11 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import rs.android.launchpad.repository.AppPreferenceRepository
 import rs.android.launchpad.repository.FeatureRepository
 import rs.android.launchpad.repository.ProductRepository
 import rs.android.launchpad.repository.RemoteConfigRepository
+import rs.android.launchpad.repository.impl.AppPreferenceRepositoryImpl
 import rs.android.launchpad.repository.impl.FeatureRepositoryImpl
 import rs.android.launchpad.repository.impl.ProductRepositoryImpl
 import rs.android.launchpad.repository.impl.RemoteConfigRepositoryImpl
@@ -35,6 +37,11 @@ abstract interface DataModule {
     fun bindProductRepository(
         productRepositoryImpl: ProductRepositoryImpl
     ): ProductRepository
+
+    @Binds
+    fun bindAppPreferenceRepository(
+        appPreferenceRepository: AppPreferenceRepositoryImpl
+    ): AppPreferenceRepository
 
 }
 
