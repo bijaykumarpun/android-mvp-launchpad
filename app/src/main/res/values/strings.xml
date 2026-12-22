@@ -31,4 +31,14 @@
     <string name="purchase_title_3_day_pass">3-Day Pass</string>
     <string name="info_access_for_3_days">Premium access for 3 days</string>
     <string name="info_no_automatic_renewal">Does not automatically renew</string>
+
+
+    <!--    Settings Page-->
+    <string name="page_title_settings">Settings</string>
+    <string name="headline_get_premium">Get Premium</string>
+    <string name="get_premium_body">See more features</string>
+    <string name="headline_theme">Theme</string>
+    <string name="headline_more_apps">More Apps</string>
+    <string name="more_apps_body">Explore other similar apps</string>
+
 </resources>
