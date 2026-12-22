@@ -18,7 +18,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -28,19 +28,18 @@ import rs.android.launchpad.models.ClickAction
 import rs.android.launchpad.models.RemoteFeature
 import rs.android.launchpad.ui.routes.AppRoutes
 import rs.android.launchpad.ui.screen.HomeScreen
+import rs.android.launchpad.ui.screen.PaywallScreen
+import rs.android.launchpad.ui.screen.PermissionScreen
 import rs.android.launchpad.ui.screen.SettingsScreen
 import rs.android.launchpad.ui.theme.MVPTheme
 import rs.android.launchpad.ui.vm.HomeViewModel
+import rs.android.launchpad.ui.vm.MainViewModel
 import rs.android.launchpad.ui.vm.PaywallViewModel
+import rs.android.launchpad.ui.vm.PermissionViewModel
+import rs.android.launchpad.ui.vm.SettingsViewModel
 import rs.android.launchpad.util.constants.AppConstants
 import rs.android.launchpad.util.helper.WebIntentHelper
 import rs.android.launchpad.util.vendor.RatingUtils
-import rs.android.launchpad.ui.screen.PaywallScreen
-import rs.android.launchpad.ui.screen.PermissionScreen
-import rs.android.launchpad.ui.vm.MainViewModel
-import rs.android.launchpad.ui.vm.PermissionViewModel
-import rs.android.launchpad.ui.vm.SettingsViewModel
-import kotlin.getValue
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
