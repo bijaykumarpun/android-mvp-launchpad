@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
+//    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 //    Hilt
     alias(libs.plugins.dagger.hilt)
@@ -14,8 +14,15 @@ plugins {
 
 android {
     namespace = "rs.android.launchpad"
-    compileSdk = 37
-    val appName = "MVP Launchpad"
+//    compileSdk = 37
+//    val appName = "MVP Launchpad"
+
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
+
 
     defaultConfig {
         applicationId = "rs.android.launchpad"
@@ -25,6 +32,7 @@ android {
         versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["appName"] = "MVP Launchpad"
     }
 
     signingConfigs {
@@ -45,26 +53,30 @@ android {
                 "proguard-rules.pro"
             )
             signingConfig = signingConfigs.getByName("release")
-            resValue("string", "app_name", appName)
+//            resValue("string", "app_name", appName)
         }
         debug {
             isDebuggable = true
+            isShrinkResources = false
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
-            resValue("string", "app_name", "$appName Debug")
+//            name = "ddd"
+//            resValue("string", "app_name", "$appName Debug")
+            manifestPlaceholders["appName"] = "MVP Launchpad Debug"
+
         }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(
-                org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
-            )
-        }
-    }
+//    kotlin {
+//        compilerOptions {
+//            jvmTarget.set(
+//                org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+//            )
+//        }
+//    }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -81,10 +93,6 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
@@ -97,7 +105,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics) // Analytics
     implementation(libs.firebase.crashlytics) // Crashlytics
-    implementation(libs.firebase.config.ktx) // Remote Config
+    implementation(libs.firebase.config) // Remote Config
 
     // Json
     implementation(libs.kotlinx.serialization.json)
@@ -107,7 +115,10 @@ dependencies {
 
     // In app ratings
     implementation(libs.review)
-
+//    dependencies {
+//        implementation("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
+//    }
+    ksp(libs.kotlin.metadata.jvm)
 
 
 }
