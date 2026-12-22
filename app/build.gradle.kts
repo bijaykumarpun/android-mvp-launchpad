@@ -39,6 +39,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -91,7 +92,6 @@ dependencies {
 
     // Firebase
     implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.config.ktx)
     implementation(libs.firebase.analytics) // Analytics
     implementation(libs.firebase.crashlytics) // Crashlytics
     implementation(libs.firebase.config.ktx) // Remote Config
