@@ -28,7 +28,7 @@ fun PageScaffold(
     topAppBar: @Composable () -> Unit = { EmptyTopBar() }
 ) {
     Scaffold(topBar = topAppBar) {
-        Surface(modifier = Modifier.padding(it)) {
+        Box(modifier = Modifier.padding(it)) {
             content()
         }
     }
