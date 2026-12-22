@@ -14,13 +14,13 @@ plugins {
 
 android {
     namespace = "rs.android.launchpad"
-    compileSdk = 36
+    compileSdk = 37
     val appName = "MVP Launchpad"
 
     defaultConfig {
         applicationId = "rs.android.launchpad"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
 
